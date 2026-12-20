@@ -4,3 +4,4 @@
 /bplo-press-release/ -> /2023/12/08/bplo-press-release/
 /fairshare/ -> /bplo-fair-share-form/
 /feed/ -> /
+/thanks/ -> /contact-us/

@@ -290,25 +290,19 @@ body.home .content { max-width: 1080px; }
 .site-footer .footer-name { font-weight: 800; font-size: 1.25rem; color: #fff; }
 .footer-links { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
 .site-footer a { color: #fff; }
-.contact-form { display: grid; gap: 12px; align-content: start; }
-.contact-form .form-heading { font-weight: 800; font-size: 1.25rem; color: #fff; margin: 0; }
-.contact-form label { display: grid; gap: 4px; font-weight: 600; font-size: 0.95rem; }
-.contact-form input, .contact-form textarea {
-  font: inherit; font-weight: 400; color: var(--ink); padding: 11px 14px;
-  border: 2px solid transparent; border-radius: 10px; background: #fff;
+.footer-contact {
+  align-self: start; padding: 28px 32px 26px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
 }
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--mint); }
-.contact-form button {
-  justify-self: start; font: 700 1.05rem var(--font); padding: 12px 30px;
-  background: var(--mint); color: var(--green-dark); border: 0; border-radius: 999px; cursor: pointer;
-}
-.contact-form button:hover { background: #fff; }
-.contact-form .contact-button {
-  justify-self: start; font-weight: 700; padding: 12px 26px; text-decoration: none;
+.site-footer .contact-heading { font-weight: 800; font-size: 1.5rem; line-height: 1.2; color: #fff; margin: 0 0 8px; }
+.site-footer .contact-button {
+  display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 10px; padding: 13px 30px;
   background: var(--mint); color: var(--green-dark); border-radius: 999px;
+  font-weight: 800; font-size: 1.1rem; text-decoration: none; transition: background 0.15s;
 }
-.contact-form .contact-button:hover { background: #fff; }
-.hp { position: absolute; left: -9999px; }
+.site-footer .contact-button:hover { background: #fff; }
+.site-footer .contact-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.site-footer .contact-address { margin: 0; font-size: 0.95rem; user-select: all; }
 .site-footer .copyright { max-width: 1240px; margin: 0 auto; padding: 18px 32px 28px; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
 @media (max-width: 760px) {
   .footer-inner { grid-template-columns: 1fr; padding: 36px 20px 24px; }
