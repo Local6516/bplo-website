@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPLO Fair Share Fee Form</title>
+  <style>
+    :root {
+      --bg: #005850;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #525761;
+      --border: #D4D0D4;
+      --accent: #005850;
+      --accent-hover: #003F39;
+      --error: #c62828;
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card: #f4f5f7;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    #department-other-wrap[hidden] { display: none; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card);
+      border-top: 8px solid #98F8B8;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-title {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+    }
+
+    .progress-label {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-bar {
+      height: 6px;
+      margin-bottom: 28px;
+      background: #D9F8CB;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .section[hidden] { display: none; }
+
+    .progress-label[hidden], .progress-bar[hidden] { display: none; }
+
+    .intro-text {
+      margin: 20px 0 4px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .intro-text a { color: var(--accent); font-weight: 600; }
+
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .description {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .description a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .placeholder {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .checkbox {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .checkbox input {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .checkbox label {
+      cursor: pointer;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field .req { color: var(--error); }
+
+    .field input[type="text"],
+    .field input[type="date"] {
+      width: 100%;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input[type="text"]:focus,
+    .field input[type="date"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .field input[type="text"]:user-invalid,
+    .field input[type="date"]:user-invalid {
+      border-color: var(--error);
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr 1fr;
+      gap: 0 16px;
+    }
+
+    .field input[type="tel"],
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field select option { color: #1f2430; }
+
+    .field input[type="date"] { min-height: 46px; }
+
+    .field input[type="tel"]:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .field input[type="tel"]:user-invalid,
+    .field select:user-invalid {
+      border-color: var(--error);
+    }
+
+    .phone-group select.phone-cc {
+width: 11.5rem;
+flex: 0 0 auto;
+max-width: 55%;
+text-overflow: ellipsis;
+border-right: 0;
+border-radius: var(--radius) 0 0 var(--radius);
+}
+.phone-group input[type="tel"] {
+flex: 1 1 auto;
+min-width: 0;
+}
+.phone-group {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-weight: 600;
+      color: var(--card);
+      border: 1px solid var(--border);
+      border-right: 0;
+      border-radius: var(--radius) 0 0 var(--radius);
+      background: var(--bg);
+    }
+
+    .phone-group input[type="tel"] {
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .field input[type="email"] {
+      width: 100%;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input[type="email"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    .field input[type="email"]:user-invalid {
+      border-color: var(--error);
+    }
+
+    .phone-group input[type="text"] {
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .section h2.heading-lg {
+      margin-bottom: 16px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .section h3.heading-md {
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .section h3 {
+      margin: 28px 0 10px;
+      font-size: 1rem;
+    }
+
+    .auth-text {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+    }
+
+    .auth-text.italic { font-style: italic; }
+
+    .sig-label {
+      display: block;
+      margin: 24px 0 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 160px;
+      background: #ffffff;
+      border: 1px dashed var(--muted);
+      border-radius: var(--radius);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .sig-canvas:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      outline-offset: 2px;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .sig-actions .hint { margin: 0; }
+
+    .sig-actions button {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+
+
+    .hint {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legal {
+      margin: 10px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button:hover { background: var(--accent-hover); }
+    button:active { transform: translateY(1px); }
+
+    button.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    button.secondary:hover { background: var(--bg); }
+
+    .actions .spacer { flex: 1; }
+
+    .error-msg {
+      margin: 10px 0 0;
+      font-size: 0.875rem;
+      color: var(--error);
+    }
+
+    .error-msg[hidden] { display: none; }
+
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      outline-offset: 2px;
+    }
+
+    .confirmation {
+      padding: 32px 8px;
+      text-align: center;
+    }
+
+    .confirmation[hidden] { display: none; }
+    .status-confirm { padding: 24px 8px 8px; text-align: center; }
+    .status-confirm[hidden] { display: none; }
+    .status-confirm-text { margin: 0; font-size: 1.15rem; line-height: 1.65; }
+    .status-confirm-help { margin: 24px 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+    .contact-note { margin: 28px 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+    .contact-note a { color: var(--accent); font-weight: 600; }
+    .confirmation .contact-note { text-align: center; }
+    .status-confirm-help a { color: var(--accent); font-weight: 600; }
+    .processing { padding: 48px 8px; text-align: center; }
+    .processing[hidden] { display: none; }
+    .processing-spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 22px;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: bplo-spin 0.9s linear infinite;
+    }
+    @keyframes bplo-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .processing-spinner { animation-duration: 3s; } }
+    .processing-title { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.5; }
+    .processing-text { margin: 10px 0 0; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+    /* While the form is being sent, show only the "please wait" message. */
+    .form-card.is-processing > :not(#processing) { display: none; }
+    .status-confirm .actions { justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+    /* While asking "are you sure?", show only that question. */
+    .form-card.is-confirming > :not(#status-confirm) { display: none; }
+    .confirmation-note {
+      margin: 18px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .confirmation-icon {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 22px;
+      font-size: 1.9rem;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .confirmation-text {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    .confirmation-text + .confirmation-text { margin-top: 14px; }
+    .confirmation-text a { color: var(--accent); font-weight: 600; }
+
+    /* Every paragraph on the completion page: same size, color, line spacing and gap. */
+    .confirmation p.confirmation-text,
+    .confirmation p.confirmation-note,
+    .confirmation p.contact-note {
+      margin: 20px 0 0;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      font-weight: 400;
+      color: var(--text);
+      text-align: center;
+    }
+    .confirmation p.confirmation-text:first-of-type { margin-top: 0; }
+    .confirmation p a { color: var(--accent); font-weight: 600; }
+
+    /* After a successful submit, show only the confirmation. */
+    .form-card.is-submitted > :not(#confirmation) { display: none; }
+
+    @media (max-width: 480px) {
+      .row, .row-3 { grid-template-columns: 1fr; }
+      .form-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <form class="form-card" id="bplo-form" action="#" method="post" novalidate>
+    <!-- Spam trap: people never see or fill this in; bots do. Leave it empty. -->
+    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+      <label>Website <input type="text" name="contact_website" tabindex="-1" autocomplete="off" value="">
+      <input type="hidden" name="form_id" value="fairshare"></label>
+    </div>
+    <h1 class="form-title">BPLO Fair Share Fee Form</h1>
+    <p class="progress-label" id="progress-label" hidden>Section 1 of 4</p>
+    <div class="progress-bar" id="progress-bar" aria-hidden="true" hidden>
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Section 0: intro (not numbered) -->
+    <fieldset class="section" data-section="0" style="border:0;padding:0;margin:0;min-width:0;">
+      <p class="intro-text">This is the BPLO Fair Share Fee authorization form. If instead you want to stand with your co-workers and join as a member of BPLO, please fill out a <a class="membership-link" target="_blank" rel="noopener noreferrer">BPLO membership form here</a>. Otherwise, click next to begin the Fair Share Fee authorization form.</p>
+    </fieldset>
+
+    <!-- Section 1 -->
+    <fieldset class="section" data-section="1" hidden style="border:0;padding:0;margin:0;min-width:0;">
+      <h2>Notice of Rights</h2>
+      <p class="description">
+        Please read the following Notice of Rights before proceeding:
+        <a href="https://bplounion.org/beck-notice-and-union-rights/" target="_blank" rel="noopener noreferrer">https://bplounion.org/beck-notice-and-union-rights/</a>
+      </p>
+
+      <div class="checkbox">
+        <input type="checkbox" id="notice-agree" name="notice_agree" required>
+        <label for="notice-agree">
+          I have received and read the &ldquo;Notice of Rights Under Federal Law&rdquo; letter and want to authorize Fair Share Fees.
+        </label>
+      </div>
+      <p class="error-msg" id="notice-error" hidden>Please check the box to continue.</p>
+    </fieldset>
+
+    <!-- Section 2 -->
+    <fieldset class="section" data-section="2" hidden style="border:0;padding:0;margin:0;min-width:0;">
+      <h2>Name and Contact Information</h2>
+
+      <div class="row">
+        <div class="field">
+          <label for="first-name">First Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="middle-name">Middle Name</label>
+          <input type="text" id="middle-name" name="middle_name" autocomplete="additional-name">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="last-name">Last Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+        </div>
+        <div class="field">
+          <label for="preferred-name">Preferred Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="preferred-name" name="preferred_name" autocomplete="nickname" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address1">Address <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="address1" name="address1" autocomplete="address-line1" required>
+      </div>
+
+      <div class="field">
+        <label for="address2">Suite/Apt</label>
+        <input type="text" id="address2" name="address2" autocomplete="address-line2">
+      </div>
+
+      <div class="row-3">
+        <div class="field">
+          <label for="city">City <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="city" name="city" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="state">State <span class="req" aria-hidden="true">*</span></label>
+          <select id="state" name="state" autocomplete="address-level1" required>
+            <option value="" selected disabled>Select</option>
+            <option value="AL">Alabama</option>
+            <option value="AK">Alaska</option>
+            <option value="AZ">Arizona</option>
+            <option value="AR">Arkansas</option>
+            <option value="CA">California</option>
+            <option value="CO">Colorado</option>
+            <option value="CT">Connecticut</option>
+            <option value="DE">Delaware</option>
+            <option value="DC">District of Columbia</option>
+            <option value="FL">Florida</option>
+            <option value="GA">Georgia</option>
+            <option value="HI">Hawaii</option>
+            <option value="ID">Idaho</option>
+            <option value="IL">Illinois</option>
+            <option value="IN">Indiana</option>
+            <option value="IA">Iowa</option>
+            <option value="KS">Kansas</option>
+            <option value="KY">Kentucky</option>
+            <option value="LA">Louisiana</option>
+            <option value="ME">Maine</option>
+            <option value="MD">Maryland</option>
+            <option value="MA">Massachusetts</option>
+            <option value="MI">Michigan</option>
+            <option value="MN">Minnesota</option>
+            <option value="MS">Mississippi</option>
+            <option value="MO">Missouri</option>
+            <option value="MT">Montana</option>
+            <option value="NE">Nebraska</option>
+            <option value="NV">Nevada</option>
+            <option value="NH">New Hampshire</option>
+            <option value="NJ">New Jersey</option>
+            <option value="NM">New Mexico</option>
+            <option value="NY">New York</option>
+            <option value="NC">North Carolina</option>
+            <option value="ND">North Dakota</option>
+            <option value="OH">Ohio</option>
+            <option value="OK">Oklahoma</option>
+            <option value="OR">Oregon</option>
+            <option value="PA">Pennsylvania</option>
+            <option value="RI">Rhode Island</option>
+            <option value="SC">South Carolina</option>
+            <option value="SD">South Dakota</option>
+            <option value="TN">Tennessee</option>
+            <option value="TX">Texas</option>
+            <option value="UT">Utah</option>
+            <option value="VT">Vermont</option>
+            <option value="VA">Virginia</option>
+            <option value="WA">Washington</option>
+            <option value="WV">West Virginia</option>
+            <option value="WI">Wisconsin</option>
+            <option value="WY">Wyoming</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="zip">Zip Code <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
+                 pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10"
+                 title="Enter a 5-digit ZIP code (or ZIP+4, like 02903-1234)" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Phone <span class="req" aria-hidden="true">*</span></label>
+<div class="phone-group">
+<select id="mobile-cc" name="mobile_country_code" class="phone-cc" aria-label="Country code" autocomplete="tel-country-code"><option value="+1" selected>+1 United States / Canada</option><option value="+93">+93 Afghanistan</option><option value="+355">+355 Albania</option><option value="+213">+213 Algeria</option><option value="+54">+54 Argentina</option><option value="+374">+374 Armenia</option><option value="+61">+61 Australia</option><option value="+43">+43 Austria</option><option value="+994">+994 Azerbaijan</option><option value="+973">+973 Bahrain</option><option value="+880">+880 Bangladesh</option><option value="+375">+375 Belarus</option><option value="+32">+32 Belgium</option><option value="+591">+591 Bolivia</option><option value="+387">+387 Bosnia and Herzegovina</option><option value="+55">+55 Brazil</option><option value="+359">+359 Bulgaria</option><option value="+855">+855 Cambodia</option><option value="+237">+237 Cameroon</option><option value="+56">+56 Chile</option><option value="+86">+86 China</option><option value="+57">+57 Colombia</option><option value="+506">+506 Costa Rica</option><option value="+385">+385 Croatia</option><option value="+53">+53 Cuba</option><option value="+357">+357 Cyprus</option><option value="+420">+420 Czech Republic</option><option value="+45">+45 Denmark</option><option value="+1809">+1809 Dominican Republic</option><option value="+593">+593 Ecuador</option><option value="+20">+20 Egypt</option><option value="+503">+503 El Salvador</option><option value="+372">+372 Estonia</option><option value="+251">+251 Ethiopia</option><option value="+358">+358 Finland</option><option value="+33">+33 France</option><option value="+995">+995 Georgia</option><option value="+49">+49 Germany</option><option value="+233">+233 Ghana</option><option value="+30">+30 Greece</option><option value="+502">+502 Guatemala</option><option value="+504">+504 Honduras</option><option value="+852">+852 Hong Kong</option><option value="+36">+36 Hungary</option><option value="+354">+354 Iceland</option><option value="+91">+91 India</option><option value="+62">+62 Indonesia</option><option value="+98">+98 Iran</option><option value="+964">+964 Iraq</option><option value="+353">+353 Ireland</option><option value="+972">+972 Israel</option><option value="+39">+39 Italy</option><option value="+1876">+1876 Jamaica</option><option value="+81">+81 Japan</option><option value="+962">+962 Jordan</option><option value="+7">+7 Kazakhstan</option><option value="+254">+254 Kenya</option><option value="+965">+965 Kuwait</option><option value="+371">+371 Latvia</option><option value="+961">+961 Lebanon</option><option value="+370">+370 Lithuania</option><option value="+352">+352 Luxembourg</option><option value="+60">+60 Malaysia</option><option value="+52">+52 Mexico</option><option value="+212">+212 Morocco</option><option value="+977">+977 Nepal</option><option value="+31">+31 Netherlands</option><option value="+64">+64 New Zealand</option><option value="+234">+234 Nigeria</option><option value="+47">+47 Norway</option><option value="+968">+968 Oman</option><option value="+92">+92 Pakistan</option><option value="+970">+970 Palestine</option><option value="+507">+507 Panama</option><option value="+51">+51 Peru</option><option value="+63">+63 Philippines</option><option value="+48">+48 Poland</option><option value="+351">+351 Portugal</option><option value="+1787">+1787 Puerto Rico</option><option value="+974">+974 Qatar</option><option value="+40">+40 Romania</option><option value="+7">+7 Russia</option><option value="+966">+966 Saudi Arabia</option><option value="+381">+381 Serbia</option><option value="+65">+65 Singapore</option><option value="+421">+421 Slovakia</option><option value="+386">+386 Slovenia</option><option value="+27">+27 South Africa</option><option value="+82">+82 South Korea</option><option value="+34">+34 Spain</option><option value="+94">+94 Sri Lanka</option><option value="+46">+46 Sweden</option><option value="+41">+41 Switzerland</option><option value="+886">+886 Taiwan</option><option value="+255">+255 Tanzania</option><option value="+66">+66 Thailand</option><option value="+1868">+1868 Trinidad and Tobago</option><option value="+216">+216 Tunisia</option><option value="+90">+90 Turkey</option><option value="+256">+256 Uganda</option><option value="+380">+380 Ukraine</option><option value="+971">+971 United Arab Emirates</option><option value="+44">+44 United Kingdom</option><option value="+598">+598 Uruguay</option><option value="+998">+998 Uzbekistan</option><option value="+58">+58 Venezuela</option><option value="+84">+84 Vietnam</option><option value="+263">+263 Zimbabwe</option></select>
+<input type="tel" id="mobile" name="mobile_phone" autocomplete="tel-national" inputmode="numeric" required
+title="Enter your mobile number using digits only, without the country code">
+</div>
+<p class="hint" id="mobile-hint">10 digits only, no spaces, parentheses, or dashes. Outside the U.S. or Canada? Choose your country code first, then enter your number without it.</p>
+<p class="error-msg" id="mobile-error" role="alert" hidden>Please enter a valid 10-digit mobile number using digits only (for example, 4015551234).</p>
+        <p class="legal">
+          Telephone Consumer Protection Act Statement: By providing my cell phone number, I understand that the Union may use automated calling technologies and/or text message me on my cell phone on a periodic basis, and that I can unsubscribe from these messages. The Union will never charge for text message alerts; carrier message and data rates may apply to such texts.
+        </p>
+      </div>
+    </fieldset>
+
+    <!-- Section 3 -->
+    <fieldset class="section" data-section="3" hidden style="border:0;padding:0;margin:0;min-width:0;">
+      <h2>Brown University Information</h2>
+
+      <div class="field">
+        <label for="brown-email">Brown University Email <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="brown-email" name="brown_email" autocomplete="email"
+               placeholder="@brown.edu" aria-describedby="brown-email-hint" required>
+        <p class="hint" id="brown-email-hint">Please enter your @brown.edu email address.</p>
+        <p class="error-msg" id="brown-email-error" role="alert" hidden>Your Brown University email must end with @brown.edu.</p>
+      </div>
+
+      <div class="field">
+        <label for="brown-email-confirm">Confirm Brown University Email <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="brown-email-confirm" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="@brown.edu" aria-describedby="brown-email-confirm-hint" required>
+        <p class="hint" id="brown-email-confirm-hint">Please type your @brown.edu email address again. Your confirmation email will be sent here, so it must match exactly.</p>
+        <p class="error-msg" id="brown-email-confirm-error" role="alert" hidden>The two Brown University email entries do not match. Please check for typos.</p>
+      </div>
+
+      <div class="field">
+        <label for="personal-email">Personal Email <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="personal-email" name="personal_email" autocomplete="email"
+               aria-describedby="personal-email-hint" required>
+        <p class="hint" id="personal-email-hint">Please enter a NON @brown.edu email.</p>
+        <p class="error-msg" id="personal-email-error" role="alert" hidden>Please enter a valid personal email address that does not end with @brown.edu.</p>
+      </div>
+
+
+      <div class="field">
+        <label for="department">Department <span class="req" aria-hidden="true">*</span></label>
+        <select id="department" name="department" required>
+          <option value="" selected disabled>Select your department</option>
+          <option>Africana Studies</option>
+          <option>American Studies</option>
+          <option>Annenberg Institute</option>
+          <option>Anthropology</option>
+          <option>Applied Math</option>
+          <option>Carney Institute</option>
+          <option>Center for Latin American Studies</option>
+          <option>Center for Philosophy, Politics and Economics</option>
+          <option>Center for the Study of Race and Ethnicity in America</option>
+          <option>Chemistry</option>
+          <option>Classics</option>
+          <option>Comparative Literature</option>
+          <option>Computer Science</option>
+          <option>Cognitive and Psychological Sciences (CoPsy)</option>
+          <option>Data Science</option>
+          <option>Department of Psychiatry and Human Behavior (DPHB)</option>
+          <option>Earth, Environmental, and Planetary Sciences (DEEPS)</option>
+          <option>East Asian Studies</option>
+          <option>Ecology, Evolution, and Organismal Biology</option>
+          <option>Economics</option>
+          <option>Egyptology and Assyriology</option>
+          <option>Engineering</option>
+          <option>English</option>
+          <option>German Studies</option>
+          <option>Hispanic Studies</option>
+          <option>History</option>
+          <option>History of Art and Architecture</option>
+          <option>Humanities</option>
+          <option>Institute at Brown for Environment and Society (IBES)</option>
+          <option>Italian Studies</option>
+          <option>Joukowsky Institute</option>
+          <option>Literary Arts</option>
+          <option>Mathematics</option>
+          <option>Mathematics (ICERM)</option>
+          <option>Medical Science</option>
+          <option>Medicine</option>
+          <option>Middle East Studies</option>
+          <option>Modern Culture and Media</option>
+          <option>Molecular Biology, Cell Biology, and Biochemistry (MCB)</option>
+          <option>Molecular Microbiology and Immunology (MMI)</option>
+          <option>Music</option>
+          <option>Native American and Indigenous Studies Initiative</option>
+          <option>Neuroscience</option>
+          <option>Pathology and Laboratory Medicine</option>
+          <option>Pembroke Center</option>
+          <option>Philosophy</option>
+          <option>Physics</option>
+          <option>Political Science</option>
+          <option>Population Studies and Training Center</option>
+          <option>Public Health - Behavioral and Social Sciences</option>
+          <option>Public Health - Biostatistics</option>
+          <option>Public Health - CAAS</option>
+          <option>Public Health - Epidemiology</option>
+          <option>Public Health - Health Services, Policy and Practice</option>
+          <option>Public Health - Other</option>
+          <option>Public Humanities</option>
+          <option>Religious Studies</option>
+          <option>Ruth J. Simmons Center for the Study of Slavery and Justice</option>
+          <option>Sociology</option>
+          <option>STS</option>
+          <option>Surgical Research</option>
+          <option>Theatre Arts and Performance Studies</option>
+          <option>Watson Institute</option>
+          <option>Other/Not Listed</option>
+        </select>
+      </div>
+
+      <div class="field" id="department-other-wrap" hidden>
+        <label for="department-other">Please type your department <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="department-other" name="department_other" maxlength="120" autocomplete="off" disabled>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="building">Building <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="building" name="building" required>
+        </div>
+        <div class="field">
+          <label for="office-number">Office Number</label>
+          <input type="text" id="office-number" name="office_number">
+        </div>
+      </div>
+      <div class="field">
+        <label for="supervisor">Supervisor / PI / group <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="supervisor" name="supervisor" required>
+        <label for="supervisor-none" style="display:flex;align-items:center;gap:10px;margin:10px 0 0;font-weight:400;font-size:1rem;cursor:pointer;">
+          <input type="checkbox" id="supervisor-none" style="flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent);"> Not Yet Assigned
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="start-date">Appointment Start Date <span class="req" aria-hidden="true">*</span></label>
+          <input type="date" id="start-date" name="start_date" min="2000-01-01" max="2100-12-31" placeholder="YYYY-MM-DD" required>
+          <p class="error-msg" id="start-date-error" role="alert" hidden>Please enter a valid appointment start date.</p>
+        </div>
+        <div class="field">
+          <label for="end-date">Appointment End Date</label>
+          <input type="date" id="end-date" name="end_date" min="2000-01-01" max="2100-12-31" placeholder="YYYY-MM-DD">
+          <p class="error-msg" id="end-date-error" role="alert" hidden>Please enter a valid date that is not before your start date.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="position">Position <span class="req" aria-hidden="true">*</span></label>
+        <select id="position" name="position" required>
+          <option value="" selected disabled>Select</option>
+          <option>Postdoctoral Research Associate</option>
+          <option>Postdoctoral Fellow (paid by Brown)</option>
+          <option>Postdoctoral Research Fellow (paid directly by external fellowship)</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <!-- Section 4 -->
+    <fieldset class="section" data-section="4" hidden style="border:0;padding:0;margin:0;min-width:0;">
+      <h2 class="heading-lg">Fair Share Fee Authorization</h2>
+
+      <p class="auth-text">I hereby request and voluntarily authorize Brown University or its successors to deduct from my earnings and to pay over to the union or its successors my fair share fee. I understand that the amount of the fair share fee shall be determined by the union in accordance with applicable law. This authorization applies only while I am employed as a postdoctoral employee. Pursuant to the terms of Article III of the collective bargaining agreement between the Brown University and the union, this authorization shall remain in effect unless I revoke it by notifying the university or university-designated office in writing. My signature below is provided voluntarily and I hereby acknowledge that I have been provided with notification of my rights prior to affixing my signature below.</p>
+      <div class="checkbox">
+        <input type="checkbox" id="auth-fsf" name="fairshare_deduction_authorization" required>
+        <label for="auth-fsf">I agree to authorize Fair Share Fee deduction.</label>
+      </div>
+      <p class="error-msg" id="auth-fsf-error" role="alert" hidden>Please check the box to agree to authorize Fair Share Fee deduction.</p>
+
+      <span class="sig-label" id="sig-member-label">SIGNATURE <span class="req" aria-hidden="true">*</span></span>
+      <canvas class="sig-canvas" id="sig-member" tabindex="-1" role="img"
+              aria-labelledby="sig-member-label"></canvas>
+      <div class="sig-actions">
+        <p class="hint">Draw your signature above using your mouse, finger, or stylus. This signature authorizes Fair Share Fee deduction.</p>
+        <button type="button" class="secondary" id="clear-member">Clear</button>
+      </div>
+      <p class="error-msg" id="sig-member-error" role="alert" hidden>Please sign in the box above to authorize Fair Share Fee deduction.</p>
+
+      <input type="hidden" name="signature" id="signature-data">
+      <input type="hidden" name="authorization_date" id="authorization-date">
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="back-btn" hidden>Back</button>
+      <span class="spacer"></span>
+      <button type="button" id="next-btn">Next</button>
+      <button type="submit" id="submit-btn" hidden>Submit</button>
+    </div>
+    <p class="error-msg" id="submit-error" role="alert" hidden>We couldn't submit your form. Please check your connection and try again. If the problem continues, please contact info@bplounion.org.</p>
+
+    <!-- Shown when this person already submitted the other form -->
+    <div class="status-confirm" id="status-confirm" role="alertdialog" aria-labelledby="status-confirm-text" hidden>
+      <p class="status-confirm-text" id="status-confirm-text"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="status-no">No, I wish to remain a Union member</button>
+        <button type="button" id="status-yes">Yes, change my status</button>
+      </div>
+      <p class="status-confirm-help">If you have questions, please reach out to <a href="mailto:info@bplounion.org">info@bplounion.org</a></p>
+    </div>
+
+    <!-- Shown while the form is being sent (this can take several seconds) -->
+    <div class="processing" id="processing" role="status" aria-live="polite" hidden>
+      <div class="processing-spinner" aria-hidden="true"></div>
+      <p class="processing-title">Please wait while we process your submission.</p>
+      <p class="processing-text">This can take up to a minute. Please do not close or refresh this window until you see the confirmation.</p>
+    </div>
+
+    <!-- Shown after a successful submission -->
+    <div class="confirmation" id="confirmation" role="status" hidden>
+      <div class="confirmation-icon" aria-hidden="true">&#10003;</div>
+      <p class="confirmation-text">Thank you for completing the BPLO Fair Share Fee Form.</p>
+      <p class="confirmation-text">If at any time you decide you wish to stand with your co-workers and join BPLO, you can do so by <a class="membership-link" target="_blank" rel="noopener noreferrer">filling out a membership form here</a>.</p>
+      <p class="confirmation-note" id="confirmation-note"></p>
+      <p class="contact-note">If you have any questions, please reach out to <a href="mailto:info@bplounion.org">info@bplounion.org</a>. We'd love to hear from you.</p>
+    </div>
+  </form>
+
+  <script>
+    (function () {
+      var form = document.getElementById('bplo-form');
+      var sections = Array.prototype.slice.call(form.querySelectorAll('.section'));
+      var total = sections.length;
+      var current = 0;
+
+      var label = document.getElementById('progress-label');
+      var progressBar = document.getElementById('progress-bar');
+      var fill = document.getElementById('progress-fill');
+      var backBtn = document.getElementById('back-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var submitBtn = document.getElementById('submit-btn');
+      var notice = document.getElementById('notice-agree');
+      var noticeError = document.getElementById('notice-error');
+      var mobile = document.getElementById('mobile');
+      var mobileError = document.getElementById('mobile-error');
+
+      var mobileCc = document.getElementById('mobile-cc');
+var mobileHint = document.getElementById('mobile-hint');
+// Mobile is required. U.S./Canada (+1) numbers are exactly 10 digits; numbers from other countries are 4 to 14 digits (without the country code).
+function mobileIsValid() {
+var v = mobile.value, code = mobileCc.value;
+if (code === '+1') return /^[0-9]{10}$/.test(v);
+return /^[0-9]{4,14}$/.test(v) && (code.length - 1 + v.length) <= 15;
+}
+function mobileTexts() {
+if (mobileCc.value === '+1') {
+mobileHint.textContent = '10 digits only, no spaces, parentheses, or dashes. Outside the U.S. or Canada? Choose your country code first, then enter your number without it.';
+mobileError.textContent = 'Please enter a valid 10-digit mobile number using digits only (for example, 4015551234).';
+} else {
+mobileHint.textContent = 'Digits only, no spaces or dashes, and without the country code (' + mobileCc.value + ' is already selected).';
+mobileError.textContent = 'Please enter a valid mobile number: digits only (4 to 14 digits), without the country code.';
+}
+}
+function showMobileError() {
+mobileError.hidden = false;
+mobile.setAttribute('aria-invalid', 'true');
+mobile.setAttribute('aria-describedby', 'mobile-hint mobile-error');
+}
+function clearMobileError() {
+mobileError.hidden = true;
+mobile.removeAttribute('aria-invalid');
+mobile.setAttribute('aria-describedby', 'mobile-hint');
+}
+
+      function show(index) {
+        current = index;
+        statusConfirmed = false;
+        sections.forEach(function (s, i) { s.hidden = i !== index; });
+        // Page 0 is the unnumbered intro: no progress shown there, and the Notice of
+        // Rights page counts as Section 1 of (total - 1).
+        var steps = total - 1;
+        label.hidden = progressBar.hidden = index === 0;
+        label.textContent = 'Section ' + index + ' of ' + steps;
+        fill.style.width = (index / steps * 100) + '%';
+        backBtn.hidden = index === 0;
+        nextBtn.hidden = index === total - 1;
+        submitBtn.hidden = index !== total - 1;
+        if (index === total - 1) resizePads();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function validateCurrent() {
+        // Section 1: the Notice of Rights box must be checked.
+        if (sections[current].contains(notice) && !notice.checked) {
+          noticeError.hidden = false;
+          notice.focus();
+          return false;
+        }
+        // Section 2: the mobile number is required and must be a valid number for the chosen country code.
+        if (sections[current].contains(mobile) && !mobileIsValid()) {
+          showMobileError();
+          mobile.focus();
+          return false;
+        }
+        // Section 4: authorization and signature.
+        if (sections[current].contains(authBox) && !validateSection5()) {
+          return false;
+        }
+        // Section 3: emails and appointment dates get inline error messages.
+        for (var k = 0; k < checks.length; k++) {
+          var c = checks[k];
+          if (sections[current].contains(c.el) && !c.test(c.el.value.trim())) {
+            c.show();
+            c.el.focus();
+            return false;
+          }
+        }
+        // Native validation for any required fields in the visible section.
+        var fields = sections[current].querySelectorAll('input, select, textarea');
+        for (var i = 0; i < fields.length; i++) {
+          if (!fields[i].checkValidity()) {
+            fields[i].reportValidity();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      // Mobile phone: strip anything that isn't a digit as the user types or pastes.
+// A pasted "+44 7911 123456" or a U.S. number with a leading 1 loses its country code.
+function cleanMobile() {
+var raw = mobile.value, code = mobileCc.value, cd = code.slice(1);
+var digits = raw.replace(/\D/g, '');
+if (/^\s*\+/.test(raw) && digits.indexOf(cd) === 0) digits = digits.slice(cd.length);
+else if (code === '+1' && digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+mobile.value = digits.slice(0, code === '+1' ? 10 : 14);
+}
+mobile.addEventListener('input', function () {
+cleanMobile();
+// Clear the error as soon as the entry becomes valid.
+if (mobileIsValid()) clearMobileError();
+});
+mobileCc.addEventListener('change', function () {
+mobileTexts();
+cleanMobile();
+if (mobileIsValid()) clearMobileError(); else if (mobile.value) showMobileError();
+});
+// Show the error if the user leaves the field empty or with a partial number.
+mobile.addEventListener('blur', function () {
+if (!mobileIsValid()) showMobileError();
+});
+
+      // Section 3 checks. Each shows an inline error and blocks Next/Submit.
+      var startDate = document.getElementById('start-date');
+      var endDate = document.getElementById('end-date');
+      function dateOk(v) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+        var p = v.split('-'), y = +p[0], m = +p[1], d = +p[2];
+        var t = new Date(y, m - 1, d);
+        return y >= 2000 && y <= 2100 && t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d;
+      }
+
+      // Department: "Other/Not Listed" opens a box to type it in.
+      var dept = document.getElementById('department');
+      var deptOther = document.getElementById('department-other');
+      var deptOtherWrap = document.getElementById('department-other-wrap');
+      dept.addEventListener('change', function () {
+        var other = dept.value === 'Other/Not Listed';
+        deptOtherWrap.hidden = !other;
+        deptOther.disabled = !other;
+        deptOther.required = other;
+        if (!other) deptOther.value = '';
+        else deptOther.focus();
+      });
+
+      var checks = [
+        {
+          el: document.getElementById('brown-email'),
+          test: function (v) { return /^[^\s@]+@brown\.edu$/i.test(v); }
+        },
+        {
+          // Must match the Brown email above (case-insensitive). Typed in, not pasted.
+          el: document.getElementById('brown-email-confirm'),
+          test: function (v) {
+            var a = document.getElementById('brown-email').value.trim().toLowerCase();
+            return v !== '' && v.toLowerCase() === a;
+          }
+        },
+        {
+          el: document.getElementById('personal-email'),
+          test: function (v) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && !/@brown\.edu$/i.test(v);
+          }
+        },
+        {
+          el: startDate,
+          test: function (v) { return dateOk(v); }
+        },
+        {
+          el: endDate,
+          test: function (v) {
+            if (v === '') return true; // optional
+            if (!dateOk(v)) return false;
+            var s = startDate.value.trim();
+            return !dateOk(s) || v >= s; // ISO dates compare correctly as text
+          }
+        }
+      ];
+
+      checks.forEach(function (c) {
+        c.err = document.getElementById(c.el.id + '-error');
+        c.show = function () {
+          c.err.hidden = false;
+          c.el.setAttribute('aria-invalid', 'true');
+        };
+        c.clear = function () {
+          c.err.hidden = true;
+          c.el.removeAttribute('aria-invalid');
+        };
+        c.el.addEventListener('input', function () {
+          if (c.test(c.el.value.trim())) c.clear();
+        });
+        c.el.addEventListener('blur', function () {
+          var v = c.el.value.trim();
+          if (v !== '' && !c.test(v)) c.show();
+        });
+      });
+
+      // Re-check the confirmation whenever the first Brown email changes.
+      document.getElementById('brown-email').addEventListener('input', function () {
+        var c = checks[1];
+        var v = c.el.value.trim();
+        if (v === '') return;
+        if (c.test(v)) c.clear(); else c.show();
+      });
+
+      // The confirmation has to be typed, not pasted, or a typo would just be copied across.
+      document.getElementById('brown-email-confirm').addEventListener('paste', function (e) {
+        e.preventDefault();
+      });
+      document.getElementById('brown-email-confirm').addEventListener('drop', function (e) {
+        e.preventDefault();
+      });
+
+      // Re-check the end date when the start date changes.
+      startDate.addEventListener('input', function () {
+        var g = endDate.value.trim();
+        if (g !== '' && checks[4].test(g)) checks[4].clear();
+        else if (g !== '') checks[4].show();
+      });
+
+      notice.addEventListener('change', function () {
+        if (notice.checked) noticeError.hidden = true;
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (validateCurrent() && current < total - 1) show(current + 1);
+      });
+
+      backBtn.addEventListener('click', function () {
+        if (current > 0) show(current - 1);
+      });
+
+      // Where the finished form is sent (set once the destination exists).
+      // While this is empty, submitting only shows the confirmation page and
+      // NOTHING is saved or emailed.
+      // Link to the BPLO Membership Form. Used by both "here" links (the intro page and the
+      // thank-you page). Change it in this one place.
+      var MEMBERSHIP_FORM_URL = 'https://bplounion.org/join-bplo';
+      Array.prototype.forEach.call(document.querySelectorAll('.membership-link'), function (a) {
+        a.href = MEMBERSHIP_FORM_URL;
+      });
+
+      var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbySWk4hRvEm2NwByD6OTKLZdt7TC3BNpPCebh260g9qpK6jP12AmcYWJNEAOK4KkPf0/exec';
+      var submitting = false;
+      // While the form is being sent, show a "please wait" window and make the browser ask
+      // before the tab or window is closed (so a submission is not cut off half-way).
+      function warnBeforeLeaving(e) {
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      }
+      function startProcessing() {
+        document.getElementById('processing').hidden = false;
+        form.classList.add('is-processing');
+        window.addEventListener('beforeunload', warnBeforeLeaving);
+        if (typeof scrollToTop === 'function') scrollToTop(); else window.scrollTo({ behavior: 'smooth', top: 0 });
+      }
+      function stopProcessing() {
+        document.getElementById('processing').hidden = true;
+        form.classList.remove('is-processing');
+        window.removeEventListener('beforeunload', warnBeforeLeaving);
+      }
+      // Set to true once the person has answered "Yes" to the change-of-status question.
+      var statusConfirmed = false;
+      var STATUS_QUESTION = 'You are already a BPLO Member. Are you sure you wish to terminate your membership and benefits and, instead, authorize fair share fees?';
+      var statusBox = document.getElementById('status-confirm');
+      function askStatusChange(message) {
+        document.getElementById('status-confirm-text').textContent = STATUS_QUESTION;
+        statusBox.hidden = false;
+        form.classList.add('is-confirming');
+        document.getElementById('status-no').focus({ preventScroll: true });
+        if (typeof scrollToTop === 'function') scrollToTop(); else window.scrollTo({ behavior: 'smooth', top: 0 });
+      }
+      function closeStatusQuestion() {
+        statusBox.hidden = true;
+        form.classList.remove('is-confirming');
+      }
+      document.getElementById('status-no').addEventListener('click', function () {
+        statusConfirmed = false;
+        closeStatusQuestion();
+      });
+      document.getElementById('status-yes').addEventListener('click', function () {
+        statusConfirmed = true;
+        closeStatusQuestion();
+        submitBtn.click(); // sends the form again, this time with the confirmation
+      });
+
+      function showConfirmation(result) {
+        // The server says whether the confirmation email really went out.
+        var sent = !result || result.emailed !== false;
+        document.getElementById('confirmation-note').textContent = sent
+          ? 'A confirmation email with a PDF copy of your form is on its way to your Brown email address. If you don\'t see it within a few minutes, please check your spam or junk folder.'
+          : 'We\'ve received your form, but we couldn\'t send the confirmation email right now. Please contact info@bplounion.org if you\'d like a copy.';
+        form.classList.add('is-submitted');
+        document.getElementById('confirmation').hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // Pressing Enter in an earlier section should act like "Next", not submit.
+        if (current < total - 1) {
+          nextBtn.click();
+          return;
+        }
+        if (submitting || !validateCurrent()) return;
+        populateSignatures();
+
+        var submitError = document.getElementById('submit-error');
+        if (!submitError.getAttribute('data-default')) submitError.setAttribute('data-default', submitError.textContent);
+        submitError.hidden = true;
+
+        if (!SUBMIT_URL) {
+          console.warn('SUBMIT_URL is empty: form data was not sent anywhere.');
+          showConfirmation();
+          return;
+        }
+
+        submitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting…';
+        startProcessing();
+        // Sent as plain text (JSON inside) so the browser doesn't need a
+        // CORS preflight request, which Google Apps Script doesn't support.
+        var payload = {};
+        new FormData(form).forEach(function (value, key) { payload[key] = value; });
+        if (statusConfirmed) payload.confirm_status_change = true;
+
+        fetch(SUBMIT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (result) {
+            stopProcessing();
+            if (!result.ok) {
+              var problem = new Error(result.error || 'Request failed');
+              problem.code = result.code;
+              throw problem;
+            }
+            showConfirmation(result);
+          })
+          .catch(function (err) {
+            stopProcessing();
+            if (err && err.code === 'confirm_status_change') {
+              // They already sent the other form: ask before changing their status.
+              submitError.hidden = true;
+              askStatusChange(err.message);
+            } else {
+              // Show a short reason so a failure can be diagnosed from a screenshot.
+              var reason = (err && err.message) ? String(err.message).slice(0, 120) : 'unknown';
+              if (err instanceof SyntaxError || /Failed to fetch|NetworkError|Load failed/i.test(reason)) reason = 'no valid reply from the server (' + reason + ')';
+              console.error('Submit failed:', err);
+              submitError.textContent = submitError.getAttribute('data-default') + ' [Reason: ' + reason + ']';
+              submitError.hidden = false;
+            }
+            submitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit';
+          });
+      });
+
+      // ---- Section 4: authorization and signature pad ----
+      var authBox = document.getElementById('auth-fsf');
+
+      function setErr(id, on) {
+        document.getElementById(id).hidden = !on;
+      }
+
+      // Simple freehand signature pad (mouse, touch, and stylus via pointer events).
+      function SignaturePad(canvas, errId) {
+        var ctx = canvas.getContext('2d');
+        var drawing = false;
+        var hasInk = false;
+        var lastWidth = 0;
+
+        function setup() {
+          var rect = canvas.getBoundingClientRect();
+          if (!rect.width || Math.round(rect.width) === lastWidth) return;
+          var saved = hasInk ? canvas.toDataURL() : null;
+          var ratio = window.devicePixelRatio || 1;
+          lastWidth = Math.round(rect.width);
+          canvas.width = Math.round(rect.width * ratio);
+          canvas.height = Math.round(rect.height * ratio);
+          ctx = canvas.getContext('2d');
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#111111';
+          if (saved) {
+            var img = new Image();
+            img.onload = function () { ctx.drawImage(img, 0, 0, rect.width, rect.height); };
+            img.src = saved;
+          }
+        }
+
+        function pos(e) {
+          var r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        canvas.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          canvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          var p = pos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + 0.01, p.y); // draws a dot for a simple tap
+          ctx.stroke();
+          hasInk = true;
+          setErr(errId, false);
+        });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!drawing) return;
+          var p = pos(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+        });
+
+        function end() { drawing = false; }
+        canvas.addEventListener('pointerup', end);
+        canvas.addEventListener('pointercancel', end);
+
+        return {
+          el: canvas,
+          setup: setup,
+          hasInk: function () { return hasInk; },
+          clear: function () {
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.restore();
+            hasInk = false;
+          },
+          // PNG with a white background so the ink is visible anywhere.
+          data: function () {
+            if (!hasInk) return '';
+            var tmp = document.createElement('canvas');
+            tmp.width = canvas.width;
+            tmp.height = canvas.height;
+            var t = tmp.getContext('2d');
+            t.fillStyle = '#ffffff';
+            t.fillRect(0, 0, tmp.width, tmp.height);
+            t.drawImage(canvas, 0, 0);
+            return tmp.toDataURL('image/png');
+          }
+        };
+      }
+
+      var memberPad = new SignaturePad(document.getElementById('sig-member'), 'sig-member-error');
+      var pads = [memberPad];
+
+      function resizePads() {
+        if (pads) pads.forEach(function (p) { p.setup(); });
+      }
+      window.addEventListener('resize', resizePads);
+
+      document.getElementById('clear-member').addEventListener('click', function () { memberPad.clear(); });
+
+      authBox.addEventListener('change', function () { if (authBox.checked) setErr('auth-fsf-error', false); });
+
+      function validateSection5() {
+        var ok = true;
+        var first = null;
+        function check(pass, errId, el) {
+          setErr(errId, !pass);
+          if (!pass) {
+            ok = false;
+            if (!first) first = el;
+          }
+        }
+
+        check(authBox.checked, 'auth-fsf-error', authBox);
+        check(memberPad.hasInk(), 'sig-member-error', memberPad.el);
+
+        if (first) {
+          first.focus({ preventScroll: true });
+          first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return ok;
+      }
+
+      function populateSignatures() {
+        document.getElementById('signature-data').value = memberPad.data();
+        document.getElementById('authorization-date').value = new Date().toISOString();
+      }
+
+      show(0);
+    })();
+  </script>
+<!-- supervisor: "Not Yet Assigned" fills in the required Supervisor / PI / group box (2026-12-07) -->
+<script>
+  (function () {
+    var box = document.getElementById('supervisor'), none = document.getElementById('supervisor-none');
+    if (!box || !none) return;
+    var NYA = 'Not Yet Assigned';
+    none.addEventListener('change', function () {
+      if (none.checked) { box.value = NYA; box.readOnly = true; }
+      else { if (box.value === NYA) box.value = ''; box.readOnly = false; box.focus(); }
+    });
+    if (box.form) box.form.addEventListener('reset', function () { setTimeout(function () { box.readOnly = false; }, 0); });
+  })();
+</script>
+<!-- building-suggestions:start (made by forms/building_suggestions.py from the dashboard's Brown building list; run it again to change the list) -->
+<style>
+.bs-wrap { position: relative; }
+.bs-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin: 4px 0 0; padding: 4px 0; list-style: none;
+  background: #fff; border: 1px solid var(--border, #d5d9e0); border-radius: var(--radius, 10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); max-height: 320px; overflow-y: auto; text-align: left; }
+.bs-list[hidden] { display: none; }
+.bs-list li { padding: 10px 12px; cursor: pointer; color: #1f2430; line-height: 1.3; font-weight: 400; }
+.bs-list li.bs-on, .bs-list li:hover { background: #e7f2ef; }
+.bs-list li.bs-other { border-top: 1px solid var(--border, #d5d9e0); color: #525761; font-style: italic; }
+.bs-list b { font-weight: 700; }
+.bs-list .bs-hint { display: inline-block; color: #6b7080; font-size: 0.9em; }
+</style>
+<script>
+(function () {
+  // Brown's buildings: [name, other names it is found by...]. "Name|more|words": shows Name, found by all of them
+  var LIST = [["1 Davol Square"], ["1 Euclid Avenue", "Nelson", "Nelson Center", "Nelson Center for Entrepreneurship"], ["1 Federal Street, Springfield MA", "1 Federal St"], ["10 Park Lane", "10 Park Ln"], ["10 Young Orchard Avenue"], ["108-110 Charlesfield Street"], ["111 Brown Street"], ["111 Thayer Street", "Watson School", "Political Science|PoliSci|Poli Sci", "Watson", "Watson Institute"], ["118-120 Waterman Street"], ["121 South Main Street", "Public Health", "Mathematics (ICERM)", "SPH", "School of Public Health", "ICERM"], ["1225 Robinson Street, Jackson MS", "1225 Robinson St"], ["125 Hope Street"], ["125-127 Waterman Street", "125 Waterman St"], ["127 Angell Street"], ["129 Angell Street"], ["129 Waterman Street"], ["131 Waterman Street"], ["133 Waterman Street"], ["135 Thayer Street", "Hill House"], ["137 Waterman Street"], ["150 Richmond Street"], ["154 Cushing Street"], ["155 George Street", "Modern Culture and Media|MCM"], ["155 South Main Street"], ["164 Angell Street", "Computational Biology|CCMB", "Data Science Institute|DSI|Data Science", "Annenberg Institute", "Carney Institute|Carney", "BOB", "Brown Office Building", "Bookstore"], ["165 Angell Street"], ["166 Cushing Street"], ["170 East Griffith Street, Jackson MS", "170 E. Griffith St."], ["170 Hope Street", "Applied Mathematics|APMA|applied math", "Applied Math Building"], ["172 Cushing Street"], ["180 George Street", "CCV", "Center for Computation and Visualization"], ["182 George Street", "Applied Mathematics|APMA|applied math"], ["190 Hope Street", "German Studies", "Italian Studies", "Slavic House"], ["195 Angell Street", "Brown Daily Herald"], ["2 Stimson Avenue"], ["2 Young Orchard Avenue"], ["20 Benevolent Street"], ["200 Chestnut Street"], ["200 Dyer Street"], ["205 Meeting Street"], ["219 Bowen Street"], ["222 Richmond Street", "Medicine|Medical School|Warren Alpert", "Warren Alpert Medical School", "Alpert Medical School", "Med School", "MedEd", "Medical Education Building"], ["224 Thayer Street"], ["225 Dyer Street", "Engineering - Biomedical|Biomedical Engineering|BME", "Providence Innovation Center (225 Dyer St)"], ["233 Richmond Street", "Biomedical Informatics", "BCBI", "Brown Center for Biomedical Informatics"], ["235 Promenade"], ["247 Bowen Street"], ["25 George Street", "Center for Philosophy, Politics and Economics|CPPE"], ["251 Bowen Street"], ["26 Benevolent Street"], ["26 Ship Street"], ["280 Brook Street", "Watson Institute|Watson School", "Watson", "Stephen Robert Hall", "Stephen Robert '62 P'91 Hall"], ["281-283 Brook Street"], ["3 New England Way, Lincoln", "3 New England Way"], ["300 Richmond Street"], ["315 Thayer Street"], ["339 Eddy Street"], ["34 Parsonage Street"], ["38 Charlesfield Street"], ["4 Young Orchard Avenue"], ["400 Minuteman Drive, Andover MA", "400 Minuteman Dr"], ["43 Elm Street"], ["456 Brook Street"], ["51 Prospect Street"], ["55 Claverick Street"], ["59 Charlesfield Street"], ["60 Ship Street"], ["66 Pavilion Ave", "66 Pavillion", "66 Pavillion Ave"], ["67 George Street", "Science, Technology, and Society|STS", "Native American and Indigenous Studies Initiative|NAISI"], ["68.5 Brown Street", "Literary Arts"], ["70 Brown Street", "English", "Carr House"], ["70 Ship Street", "Pathobiology", "LMM", "Laboratories for Molecular Medicine"], ["70 Waterman Street"], ["71-73 Charlesfield Street"], ["74-80 Benevolent Street"], ["75 Charlesfield Street", "Memorial Hall"], ["8 Fones Alley", "Political Theory Project"], ["84 Benevolent Street"], ["84-86 Cushing Street"], ["85 Waterman Street", "89 Waterman St", "Institute at Brown for Environment and Society|IBES", "BERT", "Building for Environmental Research and Teaching", "Hunter Lab"], ["86 Benevolent Street"], ["86 Waterman Street"], ["94 Waterman Street", "Ruth J. Simmons Center for the Study of Slavery and Justice|CSSJ|Simmons Center"], ["Alumnae Hall", "194 Meeting St"], ["Andrews Hall", "211 Bowen St"], ["Andrews House", "Humanities (Cogut Institute)|Cogut", "13 Brown Street Providence"], ["Annmary Brown Memorial Library", "21 Brown St"], ["Archibald-Bronson (Keeney Quad)", "17 Benevolent St"], ["Arnold Lab", "97 Waterman St", "91 Waterman St"], ["Barbour Hall", "100 Charlesfield St"], ["Barus & Holley", "Physics", "Engineering|School of Engineering|SoE", "BH", "B and H", "Barus Holley", "Barus and Holly", "184 Hope St", "182 Hope St"], ["Barus Building", "Engineering|School of Engineering|SoE", "340 Brook St", "Barus Lab"], ["BioMed Animal Care Facility", "171 Meeting St", "BioMed ACF", "173 Meeting St", "Animal Care Facility", "ACF"], ["BioMed Center", "171 Meeting St", "Ecology, Evolution, and Organismal Biology|EEOB", "Therapeutic Sciences", "Biotechnology", "Molecular Microbiology and Immunology|MMI", "BioMed"], ["BioMed Grimshaw-Gudewicz", "Grimshaw-Gudewicz Medical Building", "175 Meeting St", "Medical Building"], ["Blistein House", "57 Waterman St"], ["Bradley Hospital", "Emma Pendelton Bradley Hospital", "1011 Veterans Memorial Pkwy", "Emma Pendleton Bradley Hospital"], ["Brown in Washington (529 14th Street NW)", "529 14th Street", "Brown DC"], ["Brown Stadium", "112 Sessions St", "Football Stadium"], ["Brown/Trinity Rep", "201 Washington St"], ["Butler Hospital", "Butler", "Butler Hospital Center House", "Butler Hospital Duncan Building", "Butler Hospital Weld Building", "345 Blackstone Blvd"], ["Buxton House (Wriston Quad)", "113 George St", "27 Brown St"], ["Carrie Tower", "69 Waterman St", "Clock Tower"], ["Caswell Hall", "168 Thayer St"], ["Central Heat Plant", "235 Lloyd Ave", "CHP", "Physical Plant"], ["Champlin Hall (Pembroke Quad)", "200 Meeting St", "Champlin: Pembroke Quad", "208 Meeting St"], ["Chapin House (Wriston Quad)", "113 George St", "116 Thayer St"], ["Chen Family Hall", "250 Brook Street"], ["Churchill House", "Africana Studies|Rites and Reason", "155 Angell St", "Rites and Reason Theatre"], ["CLS Ticket Booth", "245 Lloyd Ave"], ["Corliss-Brackett", "Philosophy", "45 Prospect St"], ["Coro Center West", "Coro", "Coro Center", "Coro West", "1 Hoppin St"], ["Danoff Hall", "William and Ami Danoff Hall", "259 Brook Street"], ["Diman House (Wriston Quad)", "113 George St", "41 Charlesfield St"], ["Dyer House", "150 Power St"], ["Edgewood Yacht Club", "1 Shaw Ave"], ["Emery Hall (Pembroke Quad)", "200 Meeting St", "Emery: Pembroke Quad"], ["Engineering Research Center - ERC", "Engineering|School of Engineering|SoE", "Engineering - Biomedical|Biomedical Engineering|BME", "ERC", "Engineering Research Center", "345 Brook St"], ["Everett-Poland (Keeney Quad)", "13 Benevolent St"], ["Faculty Club", "1 Bannister St", "1 Maggee St"], ["Faunce House", "75 Waterman St", "Stephen Robert Campus Center", "Campus Center"], ["Feinstein House", "Feinstein", "130 Hope St"], ["Fiering House", "79 Charlesfield St", "JCB Scholar House"], ["Friedman Hall", "90 George St", "Wilson Hall"], ["Gardner House", "106 George St"], ["Geo-Chem Building", "Chemistry|Chem", "Earth, Environmental, and Planetary Sciences|DEEPS|EEPS", "GeoChem", "Geo Chem", "156 George St"], ["Gerard House", "East Asian Studies", "Gerard House, Samuel N.", "54 College St"], ["Giddings House", "Anthropology", "128 Hope St"], ["Goddard House (Wriston Quad)", "113 George St", "39 Charlesfield St"], ["Graduate Center", "Grad Center", "Graduate Ctr A", "Graduate Ctr B", "Graduate Ctr C", "Graduate Ctr D", "Graduate Ctr E", "40 Charlesfield St", "42 Charlesfield St", "44 Charlesfield St", "82 Thayer St", "90 Thayer St"], ["Granoff Center for the Creative Arts", "Granoff Center", "Granoff", "Perry And Marty Granoff Center For The Creative Arts", "154 Angell St", "CAC"], ["Grant Fulton", "105 Benevolent St"], ["Haffenreffer Museum", "Haffenreffer"], ["Harkness House (Wriston Quad)", "113 George St", "47 Charlesfield St"], ["Hegeman Hall", "128 George St"], ["Hemisphere Building", "167 Angell St"], ["Hillel House", "80 Brown St"], ["Hirschfeld House", "Elie Hirschfeld '71 House", "163 George St"], ["Hope College", "21 Prospect St", "71 Waterman St"], ["Horace Mann House", "Classics", "47 George St"], ["Jameson-Mead (Keeney Quad)", "11 Benevolent St"], ["John Carter Brown Library", "JCB", "94 George St"], ["John D. Rockefeller, Jr. Library", "The Rock", "Rock", "Rockefeller Library", "Rockefeller (John D., Jr.) Library", "10 Prospect St", "University Library"], ["John Hay Library", "The Hay", "Hay Library", "20 Prospect St"], ["John Street Studio", "50 John St"], ["Kassar House", "Mathematics|Math", "Kassar (Edward W.) House", "Edward W. Kassar House", "151 Thayer St"], ["King House", "154 Hope St"], ["Lacrosse and Soccer Building", "245 Lloyd Ave", "Lacrosse Soccer", "Center For Lacrosse And Soccer"], ["Ladd Observatory", "210 Doyle Ave"], ["Lassonde Innovation and Design Hub", "Engineering|School of Engineering|SoE", "Lassonde", "355 Brook St", "Prince Lab", "Prince Engineering Laboratory"], ["Lincoln Field Building", "180 Thayer St"], ["Lindemann Performing Arts Center", "Lindemann", "The Lindemann", "The Lindemann Performing Arts Center", "144 Angell St", "PAC", "Performing Arts Center"], ["Lippitt House", "Center for the Study of Race and Ethnicity in America|CSREA", "96 Waterman St"], ["List Art Building", "History of Art and Architecture|HIAA", "List Art Center", "List", "List (Albert & Vera) Art Building", "64 College St"], ["Littlefield Hall", "102 George St"], ["Lyman Hall", "Theatre Arts and Performance Studies|TAPS", "83 Waterman St", "77 Waterman St"], ["MacFarlane House", "48 College St"], ["Machado House", "Machado (Antonio) House", "87 Prospect St"], ["MacMillan Hall", "MacMillan", "167 Thayer Street", "W. Duncan Macmillan Hall"], ["Maddock Alumni Center", "38 Brown St"], ["Manning Hall", "21 Prospect St"], ["Marcy House (Wriston Quad)", "113 George St", "115 George St"], ["Marston Boathouse", "Hunter S. Marston Boathouse", "258 India St"], ["Marston Hall", "Slavic Languages|Slavic Studies", "346 Brook St"], ["Maxcy Hall", "Sociology", "108 George St"], ["Medical Research Lab", "89 Waterman St", "97 Waterman St", "MRL", "The Link"], ["Meehan Auditorium", "235 Hope St", "George V. Meehan Auditorium"], ["Meiklejohn House", "Portuguese and Brazilian Studies", "159 George St"], ["Memorial Hospital of RI", "111 Brewster St"], ["Mencoff Hall", "Population Studies and Training Center|PSTC", "68 Waterman St"], ["Metcalf Hall", "98 Cushing St"], ["Metcalf Research Building", "Cognitive, Linguistic, and Psychological Sciences|CLPS|CoPsy|Cognitive and Psychological Sciences|Psychology", "Metcalf", "190 Thayer St", "Metcalf Chemistry", "MetChem"], ["Miller Hall", "118 Cushing St"], ["Minden Hall", "121 Waterman St"], ["Miriam Hospital", "164 Summit Ave", "The Miriam"], ["Morrison-Gerard Studio", "151 Hope St"], ["Morriss Hall (Pembroke Quad)", "200 Meeting St", "206 Meeting St"], ["Nelson Fitness Center", "235 Hope St", "Nelson", "225 Hope St"], ["New Pembroke", "302 Thayer St", "306 Thayer St", "308 Thayer St", "300 Thayer St"], ["Nicholson House", "American Studies", "71 George St"], ["Nightingale-Brown House", "Public Humanities (John Nicholas Brown Center)|JNBC", "357 Benefit St", "47 Power St", "50 Williams St"], ["Norwood House", "82 Waterman St"], ["Olney House (Wriston Quad)", "113 George St", "29 Brown St"], ["Olney-Margolies Athletic Center", "235 Hope St", "229 Hope St", "OMAC"], ["One Citizens Plaza", "One Citizens", "1 Citizens Plaza", "1 Citizens Plz"], ["Orwig Music Hall", "Music", "Orwig", "1 Young Orchard Ave"], ["Page-Robinson Hall", "69 Brown St"], ["Partridge Hall & Annex", "68 Brown St", "BCSC", "Brown Center for Students of Color", "Third World Center"], ["Pembroke Field House", "171 Cushing St"], ["Pembroke Hall", "Pembroke Center", "172 Meeting St"], ["Penner Field House", "237 Lloyd Ave"], ["Perkins Hall", "154 Power St"], ["Peter Green House", "79 Brown St", "History"], ["Philip D. Andrews Memorial Building", "Andrews Memorial Building", "295 Lloyd Ave"], ["Pizzitola Sports Center", "235 Hope St", "Pizzitola", "233 Hope St", "Pitz"], ["Plant Environmental Center"], ["President's House", "55 Power St"], ["Prospect House", "Comparative Literature|Comp Lit", "36 Prospect St"], ["Providence VA Medical Center", "Veterans Administration Medical Ctr", "830 Chalkstone Ave", "VA Hospital", "Providence VA"], ["Rhode Island Hall", "Archaeology (Joukowsky Institute)|Joukowsky", "60 George St"], ["Rhode Island Hospital", "RIH", "RI Hospital", "593 Eddy St"], ["River House Apartments", "1 Point St"], ["Robinson Hall", "Economics|Econ", "64 Waterman St"], ["Rochambeau House", "French and Francophone Studies", "Hispanic Studies", "84 Prospect St"], ["Salomon Center for Teaching", "The Richard And Edna Salomon Center For Teaching", "79 Waterman St", "Rogers Hall", "Salomon"], ["Sayles Hall", "81 Waterman St"], ["Sciences Library", "SciLi", "Sci Li", "Science Library", "201 Thayer St"], ["Sears House (Wriston Quad)", "113 George St", "27 Brown St"], ["Sharpe House", "79 Brown St"], ["Sharpe Refectory", "Ratty", "The Ratty", "144 Thayer St"], ["Shirley Miller House", "Religious Studies", "59 George St"], ["Sidney Frank Hall", "Carney Institute|Carney", "Neuroscience", "Molecular Biology, Cell Biology, and Biochemistry|MCB", "Sydney Frank Hall", "Sydney Frank", "Sidney Frank", "SFH", "Sidney E. Frank Hall Life Sciences", "Sidney E. Frank Hall For Life Sciences", "185 Meeting St", "LSB", "Life Sciences Building"], ["Slater Hall", "70 George St"], ["Smith-Buonanno Hall", "95 Cushing St", "Smitty B", "Smithy B", "Sayles Gym", "Smith Buonanno"], ["South Street Landing", "SSL", "350 Eddy St", "South Street Power Station", "Dynamo House"], ["Steinert Center", "148 Power St"], ["Sternlicht Commons", "450 Brook St"], ["Stonewall House", "22 Benevolent St"], ["T.F. Green Hall", "7 Young Orchard St"], ["University Hall", "1 Prospect St", "UH"], ["Urban Environmental Lab", "135 Angell St"], ["Vartan Gregorian Quad A", "101 Thayer St", "103 Thayer St"], ["Vartan Gregorian Quad B", "101 Thayer St"], ["Verney-Woolley Hall (VDub)", "Verney-Woolley Hall: Pembroke Quad", "204 Meeting St", "VDub", "V Dub"], ["Walter Hall", "80 Waterman St"], ["Watson CIT", "Computer Science|CS", "Watson", "CIT", "Watson Center for Information Technology", "Center for Information Technology", "Watson Center For Information Tech", "Thomas J. Watson, Sr. Center For Information Technology", "115 Waterman St", "366 Brook St"], ["Wayland House (Wriston Quad)", "27 Brown St", "31 Brown St"], ["West House", "91 Brown St"], ["Wilbour Hall", "Egyptology and Assyriology", "2 Prospect St"], ["Women & Infants Hospital", "101 Dudley St", "W and I", "Women and Infants"], ["Woolley Hall (Pembroke Quad)", "200 Meeting St", "202 Meeting St"]];
+  var input = document.getElementById('building');
+  if (!input || !input.parentNode) return;
+  var words = function (s) {
+    return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/['’]/g, '').match(/[a-z0-9]+(?:\.[0-9]+)?/g) || [];
+  };
+  var esc = function (s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var INDEX = LIST.map(function (b) {
+    var tags = b.slice(1).map(function (t) { var p = t.split('|'); return { show: p[0], w: words(p.join(' ')) }; });
+    var all = words(b[0]);
+    tags.forEach(function (t) { all = all.concat(t.w); });
+    return { name: b[0], own: words(b[0]), tags: tags, all: all };
+  });
+  var starts = function (ws, q) { for (var j = 0; j < ws.length; j++) if (ws[j].indexOf(q) === 0) return true; return false; };
+  var box = input.parentNode;
+  box.className += ' bs-wrap';
+  var list = document.createElement('ul');
+  list.className = 'bs-list';
+  list.id = 'building-suggestions';
+  list.setAttribute('role', 'listbox');
+  list.hidden = true;
+  box.appendChild(list);
+  input.setAttribute('autocomplete', 'off');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-controls', list.id);
+  input.setAttribute('aria-expanded', 'false');
+  var items = [], active = -1;
+
+  function close() {
+    list.hidden = true; items = []; active = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  // every word typed is the start of a word of the building (in any order): "121 s main", "sidney", "b&h"
+  function matches(q) {
+    var qw = words(q);
+    if (!qw.length) return [];
+    var out = [];
+    INDEX.forEach(function (b) {
+      for (var i = 0; i < qw.length; i++) {
+        var hit = false;
+        for (var j = 0; j < b.all.length; j++) if (b.all[j].indexOf(qw[i]) === 0) { hit = true; break; }
+        if (!hit) return;
+      }
+      var first = b.own[0] && b.own[0].indexOf(qw[0]) === 0 ? 0 : 1;
+      // found by its department, address or nickname: show that beside the name
+      var rest = qw.filter(function (q) { return !starts(b.own, q); }), hint = '';
+      if (rest.length) {
+        for (var k = 0; k < b.tags.length && !hint; k++) if (rest.every(function (q) { return starts(b.tags[k].w, q) || starts(b.own, q); })) hint = b.tags[k].show;
+        first = 2;
+      }
+      out.push({ b: b, score: first, hint: hint });
+    });
+    out.sort(function (x, y) { return x.score - y.score || x.b.name.toLowerCase().localeCompare(y.b.name.toLowerCase()); });
+    return out.slice(0, 8).map(function (x) { return { name: x.b.name, hint: x.hint }; });
+  }
+  // the typed words in bold
+  function mark(name, q) {
+    var qw = words(q);
+    return name.replace(/[A-Za-z0-9]+(?:\.[0-9]+)?|[^A-Za-z0-9]+/g, function (part) {
+      var w = part.toLowerCase(), len = 0;
+      qw.forEach(function (t) { if (w.indexOf(t) === 0 && t.length > len) len = t.length; });
+      return len ? '<b>' + esc(part.slice(0, len)) + '</b>' + esc(part.slice(len)) : esc(part);
+    });
+  }
+  function setActive(i) {
+    active = i;
+    for (var k = 0; k < items.length; k++) items[k].el.className = (items[k].other ? 'bs-other' : '') + (k === i ? ' bs-on' : '');
+    if (i >= 0) { input.setAttribute('aria-activedescendant', items[i].el.id); items[i].el.scrollIntoView({ block: 'nearest' }); }
+    else input.removeAttribute('aria-activedescendant');
+  }
+  var quiet = false;
+  function choose(i) {
+    var it = items[i];
+    close();
+    if (!it || it.other) return;         // Other / Not listed: what they typed stays
+    input.value = it.name;
+    quiet = true;                        // tell the form the box changed, without opening the list again
+    try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    quiet = false;
+  }
+  function show() {
+    var q = input.value.trim();
+    if (q.replace(/[^A-Za-z0-9]/g, '').length < 2) { close(); return; }
+    var found = matches(q);
+    if (found.length === 1 && found[0].name === q) { close(); return; }
+    list.innerHTML = '';
+    items = found.map(function (b) { return { name: b.name, html: mark(b.name, q) + (b.hint ? ' <span class="bs-hint">· ' + mark(b.hint, q) + '</span>' : '') }; });
+    items.push({ other: true, html: 'Other / Not listed: keep “' + esc(q) + '”' });
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.id = 'bs-opt-' + i;
+      li.setAttribute('role', 'option');
+      li.innerHTML = it.html;
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); choose(i); });
+      it.el = li;
+      list.appendChild(li);
+    });
+    setActive(-1);
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+  input.addEventListener('input', function () { if (!quiet) show(); });
+  input.addEventListener('focus', function () { if (input.value.trim()) show(); });
+  input.addEventListener('blur', function () { setTimeout(close, 120); });
+  input.addEventListener('keydown', function (e) {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(items.length - 1, active + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(-1, active - 1)); }
+    else if (e.key === 'Enter') {
+      if (active >= 0) { e.preventDefault(); e.stopPropagation(); choose(active); }
+      else close();
+    } else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') close();
+  });
+})();
+</script>
+<!-- building-suggestions:end -->
+</body>
+</html>
