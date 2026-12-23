@@ -54,6 +54,8 @@
       font-size: 1.6rem;
     }
 
+    .progress-label:focus { outline: none; }
+
     .progress-label {
       margin: 0 0 8px;
       font-size: 0.85rem;
@@ -299,6 +301,14 @@ min-width: 0;
       letter-spacing: 0.06em;
     }
 
+    .privacy-note { margin-top: 18px; }
+    .privacy-note a { color: var(--accent); }
+    /* Box outlines dark enough to see (3:1) */
+    .field input:not(:focus):not(:user-invalid):not([aria-invalid="true"]), .field select:not(:focus), .checkbox { border-color: #85808a; }
+    .sig-choice { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 0 10px; }
+    .sig-choice label { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-weight: 500; cursor: pointer; }
+    .sig-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
     .sig-canvas {
       display: block;
       width: 100%;
@@ -311,7 +321,7 @@ min-width: 0;
     }
 
     .sig-canvas:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -387,7 +397,7 @@ min-width: 0;
     .error-msg[hidden] { display: none; }
 
     input:focus-visible, button:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -481,7 +491,7 @@ min-width: 0;
       <input type="hidden" name="form_id" value="membership"></label>
     </div>
     <h1 class="form-title">BPLO Membership Form</h1>
-    <p class="progress-label" id="progress-label">Section 1 of 4</p>
+    <p class="progress-label" id="progress-label" tabindex="-1">Section 1 of 4</p>
     <div class="progress-bar" aria-hidden="true">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
@@ -793,13 +803,24 @@ title="Enter your mobile number using digits only, without the country code">
       <p class="error-msg" id="auth-dues-error" role="alert" hidden>Please check the box to agree to the Dues Deduction Authorization.</p>
 
       <span class="sig-label" id="sig-member-label">SIGNATURE <span class="req" aria-hidden="true">*</span></span>
-      <canvas class="sig-canvas" id="sig-member" tabindex="-1" role="img"
-              aria-labelledby="sig-member-label"></canvas>
-      <div class="sig-actions">
-        <p class="hint">Draw your signature above using your mouse, finger, or stylus. This signature authorizes membership and dues deduction.</p>
-        <button type="button" class="secondary" id="clear-member">Clear</button>
+      <div class="sig-choice" role="radiogroup" aria-label="How would you like to sign?">
+        <label><input type="radio" id="sig-member-draw" name="sig_member_mode" value="draw" checked> Draw my signature</label>
+        <label><input type="radio" id="sig-member-type" name="sig_member_mode" value="type"> Type my signature</label>
       </div>
-      <p class="error-msg" id="sig-member-error" role="alert" hidden>Please sign in the box above to authorize membership and dues deduction.</p>
+      <div id="sig-member-draw-box">
+        <canvas class="sig-canvas" id="sig-member" tabindex="-1" role="img"
+                aria-labelledby="sig-member-label"></canvas>
+        <div class="sig-actions">
+          <p class="hint">Draw your signature above using your mouse, finger, or stylus. This signature authorizes membership and dues deduction.</p>
+          <button type="button" class="secondary" id="clear-member">Clear</button>
+        </div>
+      </div>
+      <div class="field" id="sig-member-type-box" hidden>
+        <label for="sig-member-name">Type your full name to sign <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="sig-member-name" autocomplete="off" maxlength="80" aria-describedby="sig-member-name-hint sig-member-error">
+        <p class="hint" id="sig-member-name-hint">Your typed name counts as your signature, the same as if you had drawn it. It authorizes membership and dues deduction.</p>
+      </div>
+      <p class="error-msg" id="sig-member-error" role="alert" hidden>Please draw or type your signature above to authorize membership and dues deduction.</p>
 
       <hr class="section-divider">
 
@@ -830,13 +851,24 @@ title="Enter your mobile number using digits only, without the country code">
       </div>
 
       <span class="sig-label" id="sig-cope-label">SIGNATURE</span>
-      <canvas class="sig-canvas" id="sig-cope" tabindex="-1" role="img"
-              aria-labelledby="sig-cope-label"></canvas>
-      <div class="sig-actions">
-        <p class="hint">Draw your signature above for the COPE deduction. Required only if you choose an amount greater than $0.00.</p>
-        <button type="button" class="secondary" id="clear-cope">Clear</button>
+      <div class="sig-choice" role="radiogroup" aria-label="How would you like to sign?">
+        <label><input type="radio" id="sig-cope-draw" name="sig_cope_mode" value="draw" checked> Draw my signature</label>
+        <label><input type="radio" id="sig-cope-type" name="sig_cope_mode" value="type"> Type my signature</label>
       </div>
-      <p class="error-msg" id="sig-cope-error" role="alert" hidden>Please sign in the box above to authorize your COPE deduction.</p>
+      <div id="sig-cope-draw-box">
+        <canvas class="sig-canvas" id="sig-cope" tabindex="-1" role="img"
+                aria-labelledby="sig-cope-label"></canvas>
+        <div class="sig-actions">
+          <p class="hint">Draw your signature above for the COPE deduction. Required only if you choose an amount greater than $0.00.</p>
+          <button type="button" class="secondary" id="clear-cope">Clear</button>
+        </div>
+      </div>
+      <div class="field" id="sig-cope-type-box" hidden>
+        <label for="sig-cope-name">Type your full name to sign</label>
+        <input type="text" id="sig-cope-name" autocomplete="off" maxlength="80" aria-describedby="sig-cope-name-hint sig-cope-error">
+        <p class="hint" id="sig-cope-name-hint">Your typed name counts as your signature, the same as if you had drawn it. It is needed only if you choose a COPE amount greater than $0.00.</p>
+      </div>
+      <p class="error-msg" id="sig-cope-error" role="alert" hidden>Please draw or type your signature above to authorize your COPE deduction.</p>
 
       <input type="hidden" name="membership_signature" id="membership-signature-data">
       <input type="hidden" name="cope_signature" id="cope-signature-data">
@@ -849,6 +881,7 @@ title="Enter your mobile number using digits only, without the country code">
       <button type="button" id="next-btn">Next</button>
       <button type="submit" id="submit-btn" hidden>Submit</button>
     </div>
+    <p class="hint privacy-note">See our <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> for how BPLO uses and protects your information.</p>
     <p class="error-msg" id="submit-error" role="alert" hidden>We couldn't submit your form. Please check your connection and try again. If the problem continues, please contact info@bplounion.org.</p>
 
     <!-- Shown when this person already submitted the other form -->
@@ -1101,11 +1134,11 @@ if (!mobileIsValid()) showMobileError();
       });
 
       nextBtn.addEventListener('click', function () {
-        if (validateCurrent() && current < total - 1) show(current + 1);
+        if (validateCurrent() && current < total - 1) { show(current + 1); label.focus({ preventScroll: true }); }
       });
 
       backBtn.addEventListener('click', function () {
-        if (current > 0) show(current - 1);
+        if (current > 0) { show(current - 1); label.focus({ preventScroll: true }); }
       });
 
       // Where the finished form is sent (set once the destination exists).
@@ -1194,7 +1227,7 @@ if (!mobileIsValid()) showMobileError();
         // Sent as plain text (JSON inside) so the browser doesn't need a
         // CORS preflight request, which Google Apps Script doesn't support.
         var payload = {};
-        new FormData(form).forEach(function (value, key) { payload[key] = value; });
+        new FormData(form).forEach(function (value, key) { if (!/^sig_\w+_mode$/.test(key)) payload[key] = value; });
         if (statusConfirmed) payload.confirm_status_change = true;
 
         fetch(SUBMIT_URL, {
@@ -1245,6 +1278,48 @@ if (!mobileIsValid()) showMobileError();
 
       // Simple freehand signature pad (mouse, touch, and stylus via pointer events).
       function SignaturePad(canvas, errId) {
+        // The other way to sign: type your name (for anyone who can't draw with a mouse, finger, or stylus).
+        // It is turned into a picture like a drawn signature, so the records and the PDF work the same way.
+        var typeRadio = document.getElementById(canvas.id + '-type');
+        var drawRadio = document.getElementById(canvas.id + '-draw');
+        var typeBox = document.getElementById(canvas.id + '-type-box');
+        var drawBox = document.getElementById(canvas.id + '-draw-box');
+        var nameInput = document.getElementById(canvas.id + '-name');
+        function typedName() { return nameInput.value.replace(/\s+/g, ' ').trim(); }
+        function switchMode() {
+          typeBox.hidden = !typeRadio.checked;
+          drawBox.hidden = typeRadio.checked;
+          setErr(errId, false);
+          nameInput.removeAttribute('aria-invalid');
+          if (!typeRadio.checked) setup();
+        }
+        typeRadio.addEventListener('change', switchMode);
+        drawRadio.addEventListener('change', switchMode);
+        nameInput.addEventListener('input', function () {
+          if (isSigned()) { setErr(errId, false); nameInput.removeAttribute('aria-invalid'); }
+        });
+        function isSigned() { return typeRadio.checked ? typedName().length > 1 : hasInk; }
+        function typedPicture() {
+          var c = document.createElement('canvas');
+          c.width = 1200;
+          c.height = 320;
+          var t = c.getContext('2d');
+          t.fillStyle = '#ffffff';
+          t.fillRect(0, 0, c.width, c.height);
+          t.fillStyle = '#111111';
+          t.textBaseline = 'middle';
+          var size = 110, text = typedName();
+          do {
+            t.font = 'italic ' + size + 'px "Snell Roundhand", "Segoe Script", "Brush Script MT", Georgia, serif';
+            size -= 4;
+          } while (t.measureText(text).width > c.width - 80 && size > 20);
+          t.fillText(text, 40, 140, c.width - 80);
+          t.font = '30px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+          t.fillStyle = '#444444';
+          t.fillText('Signed electronically by typing: ' + text, 40, 275, c.width - 80);
+          return c.toDataURL('image/png');
+        }
+
         var ctx = canvas.getContext('2d');
         var drawing = false;
         var hasInk = false;
@@ -1303,9 +1378,13 @@ if (!mobileIsValid()) showMobileError();
         canvas.addEventListener('pointercancel', end);
 
         return {
-          el: canvas,
           setup: setup,
-          hasInk: function () { return hasInk; },
+          signed: isSigned,
+          // Where to send someone who hasn't signed yet
+          target: function () {
+            if (typeRadio.checked) { nameInput.setAttribute('aria-invalid', 'true'); return nameInput; }
+            return drawRadio;
+          },
           clear: function () {
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1315,7 +1394,8 @@ if (!mobileIsValid()) showMobileError();
           },
           // PNG with a white background so the ink is visible anywhere.
           data: function () {
-            if (!hasInk) return '';
+            if (!isSigned()) return '';
+            if (typeRadio.checked) return typedPicture();
             var tmp = document.createElement('canvas');
             tmp.width = canvas.width;
             tmp.height = canvas.height;
@@ -1375,20 +1455,20 @@ if (!mobileIsValid()) showMobileError();
           setErr(errId, !pass);
           if (!pass) {
             ok = false;
-            if (!first) first = el;
+            if (!first) first = el.target ? el.target() : el;
           }
         }
 
         check(memberAuth.checked, 'auth-member-error', memberAuth);
         check(duesAuth.checked, 'auth-dues-error', duesAuth);
-        check(memberPad.hasInk(), 'sig-member-error', memberPad.el);
+        check(memberPad.signed(), 'sig-member-error', memberPad);
 
         var amount = copeAmount();
         if (copeSelect.value === 'other') {
           check(amount > 0, 'cope-other-error', copeOther);
         }
         if (amount > 0) {
-          check(copePad.hasInk(), 'sig-cope-error', copePad.el);
+          check(copePad.signed(), 'sig-cope-error', copePad);
         } else {
           setErr('sig-cope-error', false);
         }
